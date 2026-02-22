@@ -1,0 +1,44 @@
+  <!-- Announcement bar -->
+  <div class="topbar">
+    Find it. Sell it. Love it.
+  </div>
+
+<header class="site-header">
+  <div class="header-inner">
+
+    <div class="logo">
+      <a href="/" aria-label="Go to home">
+        <img src="/img/logo.jpeg" width="190" alt="Bazaario logo">
+      </a>
+    </div>
+
+    <div class="site-title">
+      <a href="/" class="site-title-link" aria-label="Go to home">
+        <h1>BAZAARIO</h1>
+        <p>The digital bazaar</p>
+      </a>
+    </div>
+
+    <nav class="header-actions" aria-label="Main">
+      <% if (isAuth) { %>
+        <a href="/products" class="icon-btn <%= (currentPath && currentPath.startsWith('/products') && !currentPath.startsWith('/products/add') && !currentPath.startsWith('/products/mine')) ? 'active' : '' %>">Browse</a>
+        <a href="/favorites" class="icon-btn <%= (currentPath === '/favorites') ? 'active' : '' %>">Favorites</a>
+        <a href="/products/add" class="icon-btn <%= (currentPath === '/products/add') ? 'active' : '' %>">Post an item</a>
+        <a href="/products/mine" class="icon-btn <%= (currentPath === '/products/mine') ? 'active' : '' %>">My Products</a>
+        <a href="https://stavla2.mtacloud.co.il/support/contact.php?return=<%= encodeURIComponent(baseUrl) %>" target="_blank" rel="noopener" class="icon-btn">Report Issue</a>
+        <% if (isAuth && user && user.username === 'admin') { %>
+          <a href="https://stavla2.mtacloud.co.il/support/admin_complaints.php?return=<%= encodeURIComponent(baseUrl) %>" target="_blank" rel="noopener" class="icon-btn">Complaints</a>
+          <a href="/admin/tips" class="icon-btn <%= (currentPath && currentPath.startsWith('/admin/tips')) ? 'active' : '' %>">Manage tips</a>
+        <% } %>
+        <form method="post" action="/auth/logout" style="display:inline;">
+          <button class="icon-btn" type="submit">Logout</button>
+        </form>
+      <% } else { %>
+        <a href="/auth/login" class="icon-btn <%= (currentPath === '/auth/login') ? 'active' : '' %>">Login</a>
+        <a href="/auth/signup" class="icon-btn <%= (currentPath === '/auth/signup') ? 'active' : '' %>">Sign up</a>
+        <a href="/products" class="icon-btn <%= (currentPath && currentPath.startsWith('/products')) ? 'active' : '' %>">Browse</a>
+      <% } %>
+</nav>
+
+  </div>
+</header>

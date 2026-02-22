@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="page">
+    <div class="pulse-banner" aria-label="Animated banner">
+      <strong>Tip:</strong> Add clear images + honest condition = faster sales.
+    </div>
+
+    <% if (errorMessage) { %>
+      <p class="error"><%= errorMessage %></p>
+    <% } %>
+
+    <div class="form-card">
+      <h1 class="page-title">Add product</h1>
+
+      <form method="post" action="/products/save" class="form" id="addProductForm">
+      <label>Product name</label>
+      <input type="text" name="productName" value="<%= old.productName || '' %>" required>
+
+      <label>Price (₪)</label>
+      <input type="number" name="productPrice" value="<%= old.productPrice || '' %>" min="1" max="500000" required>
+
+      <label>Description</label>
+      <input type="text" name="productDescription" value="<%= old.productDescription || '' %>" required>
+
+      <label>Category</label>
+      <select name="categoryId" required>
+        <option value="">Choose...</option>
+        <% (categories || []).forEach(c => { %>
+          <option value="<%= c.category_id %>" <%= String(old.categoryId) === String(c.category_id) ? 'selected' : '' %>>
+            <%= c.icon %> <%= c.category_name %>
+          </option>
+        <% }) %>
+      </select>
+
+      <label>Condition</label>
+      <div>
+        <input type="radio" id="condNew" name="productCondition" value="New" <%= old.productCondition === 'New' ? 'checked' : '' %> required>
+        <label for="condNew">New</label><br>
+
+        <input type="radio" id="condLikeNew" name="productCondition" value="Like New" <%= old.productCondition === 'Like New' ? 'checked' : '' %>>
+        <label for="condLikeNew">Like New</label><br>
+
+        <input type="radio" id="condUsed" name="productCondition" value="Used" <%= old.productCondition === 'Used' ? 'checked' : '' %>>
+        <label for="condUsed">Used</label>
+      </div>
+
+
+      <label>Image (file name from /public/img OR full URL)</label>
+      <input type="text" name="image" placeholder="example.jpg  OR  https://example.com/photo.jpg" value="<%= old.image || '' %>" required>
+
+      <p class="hint">Tip: You can use a file name that exists in /public/img (example.jpg) or a full image URL.</p>
+
+      <button type="submit">Add</button>
+      </form>
+</div>
+  </main>
+
+  <script src="/js/addProduct.js"></script>
+  <%- include('partials/footer') %>
+</body>
+</html>

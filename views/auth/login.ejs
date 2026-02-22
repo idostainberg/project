@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('../partials/head') %>
+</head>
+<body>
+  <%- include('../partials/header') %>
+
+  <main class="page">
+    <div class="form-card">
+      <h1 class="page-title">Login</h1>
+
+      <% if (errorMessage) { %>
+        <p class="error"><%= errorMessage %></p>
+      <% } %>
+
+      <form method="post" action="/auth/login" class="form">
+      <label>Username</label>
+      <input type="text" name="username" value="<%= old.username || '' %>" required>
+
+      <label>Password</label>
+      <input type="password" name="password" required>
+
+      <button type="submit">Login</button>
+      </form>
+
+      <p class="form-footer">Don’t have an account? <a href="/auth/signup">Sign up</a></p>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

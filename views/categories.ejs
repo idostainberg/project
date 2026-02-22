@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="page">
+    <h1>Categories</h1>
+
+    <% if (errorMessage) { %>
+      <p class="error"><%= errorMessage %></p>
+    <% } %>
+
+    <% if (isAdmin) { %>
+    <section>
+      <h2>Add category (Admin only)</h2>
+      <div class="form-card">
+<form method="post" action="/categories/add" class="form">
+        <label>Name</label>
+        <input type="text" name="name" value="<%= old.name || '' %>" required>
+
+        <label>Description</label>
+        <input type="text" name="description" value="<%= old.description || '' %>" required>
+
+        <label>Icon (emoji)</label>
+        <input type="text" name="icon" value="<%= old.icon || '' %>" placeholder="🛋️" required>
+
+        <label>Sort order</label>
+        <input type="number" name="sortOrder" value="<%= old.sortOrder || 0 %>">
+
+        <label>Active?</label>
+        <select name="isActive">
+          <option value="1" <%= old.isActive==='1' ? 'selected' : '' %>>Yes</option>
+          <option value="0" <%= old.isActive==='0' ? 'selected' : '' %>>No</option>
+        </select>
+
+        <button type="submit">Save category</button>
+      </form>
+</div>
+    </section>
+    <% } else { %>
+      <p class="hint">Categories are managed by admin.</p>
+    <% } %>
+
+    <section>
+      <h2>All categories</h2>
+
+      <% if (!categories || categories.length === 0) { %>
+        <p>No categories yet.</p>
+      <% } else { %>
+        <div class="products_grid">
+          <% categories.forEach(c => { %>
+            <div class="product-card">
+              <div style="font-size:32px"><%= c.icon %></div>
+              <h3><%= c.category_name %></h3>
+              <p><%= c.category_description %></p>
+<p>Active: <%= c.is_active ? 'Yes' : 'No' %></p>
+            </div>
+          <% }) %>
+        </div>
+      <% } %>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

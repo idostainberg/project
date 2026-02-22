@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('../partials/head') %>
+</head>
+<body>
+  <%- include('../partials/header') %>
+
+  <main class="page">
+    <div class="form-card">
+      <h1 class="page-title">Sign Up</h1>
+
+      <% if (errorMessage) { %>
+        <p class="error"><%= errorMessage %></p>
+      <% } %>
+
+      <form method="post" action="/auth/signup" class="form">
+      <label>Username</label>
+      <input type="text" name="username" value="<%= old.username || '' %>" required minlength="3">
+
+      <label>Password</label>
+      <input type="password" name="password" required minlength="6">
+
+      <label>First Name</label>
+      <input type="text" name="firstName" value="<%= old.firstName || '' %>" required>
+
+      <label>Last Name</label>
+      <input type="text" name="lastName" value="<%= old.lastName || '' %>" required>
+
+      <label>Email</label>
+      <input type="email" name="email" value="<%= old.email || '' %>" required>
+
+      <label>Phone</label>
+      <input type="text" name="phone" value="<%= old.phone || '' %>" required>
+
+      <label>Gender</label>
+      <select name="gender" required>
+        <option value="">Select</option>
+        <option value="female" <%= old.gender==='female' ? 'selected' : '' %>>Female</option>
+        <option value="male" <%= old.gender==='male' ? 'selected' : '' %>>Male</option>
+        <option value="other" <%= old.gender==='other' ? 'selected' : '' %>>Other</option>
+      </select>
+
+      <label>Birth Date</label>
+      <input type="date" name="birthDate" value="<%= old.birthDate || '' %>" required>
+
+      <label>City</label>
+      <input type="text" name="address" value="<%= old.address || '' %>" required>
+
+      <label>ID (last 4 digits)</label>
+      <input type="text" name="idLast4" value="<%= old.idLast4 || '' %>" required maxlength="4">
+
+      <button type="submit">Create Account</button>
+      </form>
+
+      <p class="form-footer">Already have an account? <a href="/auth/login">Login</a></p>
+    </div>
+  </main>
+
+  <%- include('../partials/footer') %>
+</body>
+</html>

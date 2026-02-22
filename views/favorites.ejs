@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="page">
+    <h1>My Favorites</h1>
+
+    <% if (!favorites || favorites.length === 0) { %>
+      <p>No favorites yet. Go to <a href="/products">Browse</a> and save items.</p>
+    <% } else { %>
+      <div class="products_grid">
+        <% favorites.forEach(f => { %>
+          <div class="product-card">
+            <% const imgSrc = (f.image && /^https?:\/\//i.test(f.image)) ? f.image : ('/img/' + (f.image || 'noimage.jpg')); %>
+            <img src="<%= imgSrc %>" class="product_img">
+            <h3><%= f.product_name %></h3>
+            <p>₪<%= f.product_price %></p>
+            <p><%= f.product_description %></p>
+            <div class="product-actions">
+              <a href="/products/<%= f.product_id %>" class="btn">View</a>
+
+              <form method="post" action="/favorites/remove" class="inline-form">
+                <input type="hidden" name="productId" value="<%= f.product_id %>">
+                <button type="submit" class="btn btn-danger">Remove</button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+  
+  <%- include('partials/head') %>
+</head>
+
+<body>
+
+
+
+  <!-- Header -->
+ <%- include('partials/header') %>
+
+  <!-- Main content -->
+  <main class="page">
+    <% if (tip) { %>
+      <div class="tip-banner">
+        <strong><%= tip.title %>:</strong>
+        <span><%= tip.body %></span>
+      </div>
+    <% } %>
+
+
+    <section class="hero">
+
+      <% if (isAuth && user) { %>
+        <!-- Greeting should sit ABOVE the video (not on it) -->
+        <div class="hero-greeting hero-greeting--above">Hi, <%= user.username %> 👋</div>
+      <% } %>
+
+      <div class="img-box">
+<video class="hero-video" autoplay muted loop playsinline preload="metadata" poster="/img/noimage.jpg">
+          <source src="/video/hero-loop.mp4" type="video/mp4">
+        </video>
+
+        <div class="img-overlay">
+          <div class="img-text">Discover items people are selling right now.</div>
+          <a href="/products" class="hero-btn">Browse items</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-area">
+      <h2>SEARCH</h2>
+      <form class="search-bar" method="get" action="/products" id="homeSearchForm">
+        <input type="text" name="q" id="homeSearchInput" placeholder="Search items…">
+        <button class="search-btn" type="submit">Search</button>
+      </form>
+   
+    <div class="categories">
+      <div class="cat-grid" id="homeCatGrid">
+        <a class="cat-card" href="/products?cat=Electronics">Electronics</a>
+        <a class="cat-card" href="/products?cat=Fashion">Fashion</a>
+        <a class="cat-card" href="/products?cat=Home">Home</a>
+        <a class="cat-card" href="/products?cat=Kids">Kids</a>
+        <a class="cat-card" href="/products?cat=Sports">Sports</a>
+        <a class="cat-card" href="/products?cat=Vehicles">Vehicles</a>
+        <a class="cat-card" href="/products?cat=Other">Other</a>
+      </div>
+    </div>
+    </section>
+
+    <section class="listings">
+      <h2>Trending listings</h2>
+      <div class="trending-row" aria-label="Trending carousel">
+        <% const slots = 8; %>
+        <% for (let i = 0; i < slots; i++) { %>
+          <% const p = (trending && trending[i]) ? trending[i] : null; %>
+
+          <% if (p) { %>
+            <% 
+              const imgSrc = (p.image && /^https?:\/\//i.test(p.image)) 
+                ? p.image 
+                : ('/img/' + (p.image || 'noimage.jpg')); 
+            %>
+            <a class="listing-card" href="/products/<%= p.product_id %>" aria-label="View <%= p.product_name %>">
+              <div class="listing-img">
+                <img src="<%= imgSrc %>" alt="<%= p.product_name %>" onerror="this.onerror=null;this.src='/img/noimage.jpg';">
+              </div>
+              <h3><%= p.product_name %></h3>
+              <p class="price">₪<%= p.product_price %></p>
+            </a>
+          <% } else { %>
+            <div class="listing-card listing-card--placeholder" aria-label="Coming soon">
+              <div class="listing-img">
+                <img src="/img/noimage.jpg" alt="Coming soon">
+              </div>
+              <h3>Coming soon</h3>
+              <p class="price">—</p>
+            </div>
+          <% } %>
+        <% } %>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2>HOW IT WORKS</h2>
+      <div class="how-row">
+
+    <div class="how-step">
+    <span class="step-number">1</span>
+    <h3>Browse items</h3>
+    <p>Explore items posted by other users.</p>
+    </div>
+
+    <div class="how-step">
+    <span class="step-number">2</span>
+    <h3>Create an account</h3>
+    <p>Sign up to post items and interact with sellers.</p>
+    </div>
+
+    <div class="how-step">
+    <span class="step-number">3</span>
+    <h3>Post or connect</h3>
+    <p>List your item or contact sellers directly.</p>
+    </div>
+    </div>
+
+    </section>
+
+     <section class="trust">
+      <h2>WHY BAZAARIO ?</h2>
+      <div class="trust-row">
+
+      <div class="trust-card">
+      <h3>Easy to use</h3>
+      <p>A simple and clear interface that makes browsing and posting items effortless.</p>
+      </div>
+
+      <div class="trust-card">
+      <h3>Open marketplace</h3>
+      <p>Anyone can browse items freely and discover what others are selling.</p>
+      </div>
+
+      <div class="trust-card">
+      <h3>Modern & responsive</h3>
+      <p>A clean design that works smoothly on desktop and mobile devices.</p>
+      </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  
+  <script src="/js/heroVideo.js"></script>
+    <%- include('partials/footer') %>
+  
+
+</body>
+</html>

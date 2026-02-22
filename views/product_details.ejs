@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="page">
+    <h1 class="page-title"><%= product.product_name %></h1>
+
+    <div class="details-card">
+      <% const imgSrc = (product.image && /^https?:\/\//i.test(product.image)) ? product.image : ('/img/' + (product.image || 'noimage.jpg')); %>
+      <div class="details-media">
+        <img src="<%= imgSrc %>" alt="<%= product.product_name %>">
+      </div>
+
+      <div class="details-info">
+        <div class="meta">
+          <span class="details-pill">₪<%= product.product_price %></span>
+          <% if (product.category_name) { %>
+            <span class="details-pill"><%= product.category_name %></span>
+          <% } %>
+          <span class="details-pill"><%= product.product_condition %></span>
+          <span class="details-pill">Posted: <%= product.product_date %></span>
+        </div>
+
+        <p><%= product.product_description %></p>
+
+        <div class="seller-inline">
+          <span class="seller-label">Contact seller:</span>
+          <% if (product.seller_phone) { %>
+            <a class="seller-phone" href="tel:<%= product.seller_phone %>"><%= product.seller_phone %></a>
+          <% } else { %>
+            <span class="hint">Phone not available</span>
+          <% } %>
+        </div>
+
+        <div class="details-actions">
+          <% if (isAuth) { %>
+            <% if (!isFavorited) { %>
+              <form method="post" action="/favorites/add" style="margin: 0;">
+                <input type="hidden" name="productId" value="<%= product.product_id %>">
+                <button type="submit">Save to favorites</button>
+              </form>
+            <% } else { %>
+              <span class="hint">Already in your favorites ✅</span>
+            <% } %>
+          <% } else { %>
+            <span class="hint">Want to save this item? <a href="/auth/login">Login</a></span>
+          <% } %>
+
+          <a href="/products" class="icon-btn">Back</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <%- include('partials/head') %>
+</head>
+<body>
+  <%- include('partials/header') %>
+
+  <main class="page">
+    <h1>Quick View (Client Rendered)</h1>
+    <p class="hint">This page uses JavaScript to read the selected product ID from localStorage and render the details. Data still comes from the DB (embedded JSON).</p>
+
+    <div id="clientDetails" class="client-details"></div>
+
+    <!-- Embed DB data as JSON (avoids VSCode JS parsing errors inside EJS) -->
+    <script id="productsData" type="application/json"><%- (productsJson && productsJson.length ? productsJson : '[]') %></script>
+    <script src="/js/clientDetails.js"></script>
+  </main>
+
+  <%- include('partials/footer') %>
+</body>
+</html>
